@@ -118,7 +118,7 @@ trap killSigner SIGINT
 
 # ----------------------------------------------------------------------------------------------------
 info "Publishing SNAPSHOT"
-mvn clean deploy -PpackageForRelease
+./mvnw clean deploy -PpackageForRelease
 snapshotPublishStatus=$?
 if [ ${snapshotPublishStatus} -ne 0 ];
 then
