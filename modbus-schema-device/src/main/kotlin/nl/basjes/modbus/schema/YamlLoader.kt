@@ -19,7 +19,6 @@ package nl.basjes.modbus.schema
 import com.charleskorn.kaml.MultiLineStringStyle
 import com.charleskorn.kaml.SingleLineStringStyle
 import com.charleskorn.kaml.Yaml
-import com.charleskorn.kaml.YamlConfiguration
 import com.charleskorn.kaml.YamlMultiLineStringStyle
 import com.charleskorn.kaml.YamlSingleLineStringStyle
 import kotlinx.serialization.Serializable
@@ -41,16 +40,13 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.InputStream
 
-val yamlConfiguration =
-    YamlConfiguration(
-        encodeDefaults = false,
-        breakScalarsAt = 100000,
-        singleLineStringStyle = SingleLineStringStyle.SingleQuoted,
-        multiLineStringStyle = MultiLineStringStyle.Literal,
-        sequenceBlockIndent = 2,
-    )
-
-val yaml: Yaml = Yaml(configuration = yamlConfiguration)
+val yaml = Yaml {
+    encodeDefaults          = false
+    breakScalarsAt          = 100000
+    singleLineStringStyle   = SingleLineStringStyle.SingleQuoted
+    multiLineStringStyle    = MultiLineStringStyle.Literal
+    sequenceBlockIndent     = 2
+}
 
 fun String.toSchemaDevice(): SchemaDevice {
     val parsedSchema = yaml.decodeFromString(serializer(), this)
